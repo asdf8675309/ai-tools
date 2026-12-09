@@ -1,0 +1,34 @@
+# Boilerplate patterns for openwebui-parser.
+#
+# Copy this file to parser-config/patterns.txt next to your compose file. The parser reads it on every
+# upload, so edits apply to the next upload without a restart. Re-upload a file to apply them to text
+# that's already indexed.
+#
+# Put a pattern here for repeated text that isn't content and that the automatic header and footer
+# filter misses. Typical cases:
+#   - logo captions LlamaParse writes on every page ("logo: Acme Group")
+#   - a footer whose wording changes from page to page (a section name or page number inside it)
+#   - a legal line or contact block printed in the body of each page
+#
+# How it works:
+#   - One regular expression per line (JavaScript syntax). Case is ignored.
+#   - Lines starting with # are comments. Blank lines are skipped.
+#   - Each pattern's first match in a document is kept, so the text can still be found once.
+#     Every later match is removed. A line left empty is removed with it.
+#   - A match inside a longer line is cut out and the rest of the line stays.
+#   - An invalid pattern is skipped and logged as badPattern.
+#
+# Keep patterns narrow. A loose one removes content from every page after the first. Never list
+# certification marks or safety ratings: they tell you which product
+# carries the rating. Allow for OCR misreads in small print by matching the stable parts only.
+
+# Examples (synthetic names). Remove the leading "# " to use one.
+
+# A logo caption, including misreads such as "Acme Grup":
+# logo: *acme\b[^;|\n]{0,40}\bgr\w*p\b
+
+# A footer with the page number attached ("www.google.com | Price List 7 | 12"):
+# www\.google\.com \| price list \d+ \| \d{1,4}
+
+# A legal line printed at the bottom of every page:
+# all rights reserved\. acme is a trademark of acme holding\.?

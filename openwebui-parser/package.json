@@ -1,0 +1,5 @@
+{
+  "name": "owui-parser",
+  "private": true,
+  "dependencies": { "@llamaindex/liteparse": "2.23.0" }
+}

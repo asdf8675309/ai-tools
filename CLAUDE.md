@@ -10,3 +10,4 @@ Treat this repo as **public**, always. Visibility is currently private only as a
 - No employer names, internal hostnames, ticket numbers, or coworker names.
 - Example data is synthetic. Never paste a real log, request, or record.
 - Repo visibility is changed by hand, in the GitHub UI, by the owner only.
+- No Claude-Session links in commit messages or PR bodies.

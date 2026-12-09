@@ -1,0 +1,20 @@
+# Add this service to the compose file that runs Open WebUI, with this folder at ./parser.
+# Open WebUI reaches it at http://parser:8080 on the compose network; no port is published.
+services:
+  parser:
+    init: true
+    build: ./parser
+    image: openwebui-parser:local
+    restart: unless-stopped
+    env_file: ./parser.env
+    environment:
+      LLAMA_TIER: cost_effective
+      # Roles whose uploads go to LlamaParse: "admin,user" for both, "*" for every upload.
+      LLAMA_ROLES: admin
+      CACHE_DIR: /cache
+      # Header and footer detector for LlamaParse PDFs. "off" turns it off: docker compose up -d parser (no rebuild).
+      FOOTER_DETECT: "on"
+    volumes:
+      - ./parser-cache:/cache
+      # patterns.txt lists boilerplate to keep once per document (see README, Boilerplate patterns).
+      - ./parser-config:/config:ro
